@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enat Kitchen — The Taste of Home</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Noto+Serif+Ethiopic:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- TOAST -->
+    <div id="toast-container" aria-live="polite"></div>
+
+    <!-- SCROLL TO TOP -->
+    <button id="scroll-top" aria-label="Scroll to top">↑</button>
+
+    <!-- ══════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════ -->
+    <header id="navbar">
+      <nav class="nav-container">
+        <a href="#home" class="nav-logo">
+          <span class="logo-icon">☕</span>
+          <span class="logo-text">Enat Kitchen</span>
+        </a>
+
+        <ul class="nav-links" id="nav-links">
+          <li>
+            <a href="#home" class="nav-link" data-i18n="nav_home">Home</a>
+          </li>
+          <li>
+            <a href="#menu" class="nav-link" data-i18n="nav_menu">Menu</a>
+          </li>
+          <li>
+            <a href="#about" class="nav-link" data-i18n="nav_about">About</a>
+          </li>
+          <li>
+            <a href="#gallery" class="nav-link" data-i18n="nav_gallery"
+              >Gallery</a
+            >
+          </li>
+          <li>
+            <a href="#reservation" class="nav-link" data-i18n="nav_reservation"
+              >Reservation</a
+            >
+          </li>
+          <li>
+            <a href="#contact" class="nav-link" data-i18n="nav_contact"
+              >Contact</a
+            >
+          </li>
+        </ul>
+
+        <div class="nav-actions">
+          <div class="lang-switcher">
+            <button class="lang-btn active" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="am">አማ</button>
+            <button class="lang-btn" data-lang="or">ORO</button>
+          </div>
+          <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+          <button id="cart-btn" class="cart-btn" aria-label="Open cart">
+            🛒<span class="cart-badge" id="cart-badge">0</span>
+          </button>
+          <button
+            class="hamburger"
+            id="hamburger"
+            aria-label="Toggle menu"
+            aria-expanded="false"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ══════════════════════════════════
+       HERO
+  ══════════════════════════════════ -->
+    <section id="home" class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow" data-i18n="hero_sub">Welcome to Enat Kitchen</p>
+        <h1 class="hero-title" data-i18n="hero_title">
+          The Taste of Home,<br /><em>Served with Love.</em>
+        </h1>
+        <p class="hero-desc" data-i18n="hero_desc">
+          Authentic Ethiopian cuisine crafted with generations of tradition,
+          bold spices, and warm hospitality — right in the heart of the city.
+        </p>
+        <div class="hero-btns">
+          <a href="#menu" class="btn btn-primary" data-i18n="hero_btn1"
+            >Explore Menu</a
+          >
+          <a href="#reservation" class="btn btn-outline" data-i18n="hero_btn2"
+            >Book a Table</a
+          >
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-n">25+</span
+            ><span class="stat-l" data-i18n="stat1">Signature Dishes</span>
+          </div>
+          <div class="stat-div"></div>
+          <div class="stat">
+            <span class="stat-n">15+</span
+            ><span class="stat-l" data-i18n="stat2">Years Tradition</span>
+          </div>
+          <div class="stat-div"></div>
+          <div class="stat">
+            <span class="stat-n">5K+</span
+            ><span class="stat-l" data-i18n="stat3">Happy Guests</span>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-hint"><span></span></div>
+    </section>
+
+    <!-- ══════════════════════════════════
+       POPULAR DISHES
+  ══════════════════════════════════ -->
+    <section id="popular" class="section-padding">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="pop_tag">Most Loved</span>
+          <h2 data-i18n="pop_title">Popular Dishes</h2>
+          <p data-i18n="pop_desc">
+            Our guests can't get enough of these beloved Ethiopian classics.
+          </p>
+        </div>
+        <div class="popular-grid" id="popular-grid"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+       FULL MENU
+  ══════════════════════════════════ -->
+    <section id="menu" class="section-padding menu-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="menu_tag">Our Offerings</span>
+          <h2 data-i18n="menu_title">Full Menu</h2>
+          <p data-i18n="menu_desc">
+            From hearty stews to the finest Ethiopian coffee — discover your new
+            favourite.
+          </p>
+        </div>
+        <div class="menu-controls reveal">
+          <div class="search-box">
+            <span class="s-icon">🔍</span>
+            <input
+              type="text"
+              id="menu-search"
+              placeholder="Search dishes…"
+              autocomplete="off"
+            />
+            <button id="search-clear">✕</button>
+          </div>
+          <div class="filter-tabs" id="filter-tabs">
+            <button class="ftab active" data-cat="all" data-i18n="cat_all">
+              All
+            </button>
+            <button class="ftab" data-cat="vegetarian" data-i18n="cat_veg">
+              Vegetarian
+            </button>
+            <button class="ftab" data-cat="meat" data-i18n="cat_meat">
+              Meat
+            </button>
+            <button class="ftab" data-cat="traditional" data-i18n="cat_trad">
+              Traditional
+            </button>
+            <button class="ftab" data-cat="coffee" data-i18n="cat_coffee">
+              Coffee
+            </button>
+            <button class="ftab" data-cat="drinks" data-i18n="cat_drinks">
+              Drinks
+            </button>
+            <button class="ftab" data-cat="desserts" data-i18n="cat_desserts">
+              Desserts
+            </button>
+          </div>
+        </div>
+        <div class="menu-grid" id="menu-grid"></div>
+        <p class="no-results hidden" id="no-results" data-i18n="no_results">
+          No dishes found. Try a different search.
+        </p>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+       ABOUT
+  ══════════════════════════════════ -->
+    <section id="about" class="section-padding about-section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-visual reveal-left">
+            <div class="about-img-main img-about-main"></div>
+            <div class="about-img-side img-about-side"></div>
+          </div>
+          <div class="about-text reveal-right">
+            <span class="section-tag" data-i18n="about_tag">Our Story</span>
+            <h2 data-i18n="about_title">A Home Away From Home</h2>
+            <p data-i18n="about_p1">
+              Enat Kitchen is a celebration of Ethiopia’s rich flavors, culture,
+              and warm hospitality.At Enat Kitchen, every meal tells a story,
+              and every guest feels at home<em>Enat</em> means
+              <strong>mother</strong> in Amharic — everything we cook honours
+              that spirit of warmth.
+            </p>
+            <p data-i18n="about_p2">
+              We source spices directly from Ethiopian highlands. Our berbere,
+              mitmita, and niter kibbeh are prepared in-house. Our injera
+              ferments for the full 3 days required for authentic sourness and
+              texture.
+            </p>
+            <div class="about-features">
+              <div class="af-item">
+                <span>🌿</span>
+                <div>
+                  <strong data-i18n="af1">100% Authentic</strong>
+                  <p data-i18n="af1d">
+                    Recipes passed down through generations.
+                  </p>
+                </div>
+              </div>
+              <div class="af-item">
+                <span>🍽️</span>
+                <div>
+                  <strong data-i18n="af2">Fresh Daily</strong>
+                  <p data-i18n="af2d">
+                    Locally sourced, prepared every morning.
+                  </p>
+                </div>
+              </div>
+              <div class="af-item">
+                <span>✨</span>
+                <div>
+                  <strong data-i18n="af3">Halal Certified</strong>
+                  <p data-i18n="af3d">
+                    All meat dishes are fully halal certified.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <a href="#reservation" class="btn btn-primary" data-i18n="about_cta"
+              >Reserve Your Table</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+       COFFEE CEREMONY
+  ══════════════════════════════════ -->
+    <section id="coffee" class="coffee-section">
+      <div class="coffee-bg"></div>
+      <div class="coffee-overlay"></div>
+      <div class="container">
+        <div class="coffee-content reveal">
+          <span class="section-tag light" data-i18n="cof_tag"
+            >Ethiopian Tradition</span
+          >
+          <h2 class="light" data-i18n="cof_title">The Coffee Ceremony</h2>
+          <p class="coffee-intro" data-i18n="cof_desc">
+            Ethiopia is the birthplace of coffee. Our
+            <em>Bunna Mahber</em> ceremony is a ritual of community and respect
+            — freshly roasted beans, hand-ground, brewed in a clay
+            <em>jebena</em> over three sacred rounds:
+            <strong>Abol, Tona, and Baraka.</strong>
+          </p>
+          <div class="coffee-steps">
+            <div class="cstep">
+              <span class="cnum">01</span
+              ><strong data-i18n="cs1">Roasting</strong>
+              <p data-i18n="cs1d">
+                Green beans roasted over open flame until dark and aromatic.
+              </p>
+            </div>
+            <div class="cstep">
+              <span class="cnum">02</span
+              ><strong data-i18n="cs2">Grinding</strong>
+              <p data-i18n="cs2d">
+                Hand-ground in a wooden mortar to a coarse powder.
+              </p>
+            </div>
+            <div class="cstep">
+              <span class="cnum">03</span
+              ><strong data-i18n="cs3">Brewing</strong>
+              <p data-i18n="cs3d">
+                Slow-brewed in the clay jebena over glowing charcoal.
+              </p>
+            </div>
+            <div class="cstep">
+              <span class="cnum">04</span
+              ><strong data-i18n="cs4">Serving</strong>
+              <p data-i18n="cs4d">
+                Three rounds, each a blessing. Served with popcorn or kolo.
+              </p>
+            </div>
+          </div>
+          <a href="#menu" class="btn btn-gold" data-i18n="cof_cta"
+            >Order Ceremony — 350 ETB</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+       GALLERY
+  ══════════════════════════════════ -->
+    <section id="gallery" class="section-padding gallery-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="gal_tag">Visual Feast</span>
+          <h2 data-i18n="gal_title">Our Gallery</h2>
+          <p data-i18n="gal_desc">
+            A glimpse into our kitchen, our culture, and the food we love.
+          </p>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+       TESTIMONIALS
+  ══════════════════════════════════ -->
+    <section id="reviews" class="section-padding reviews-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="rev_tag">What Guests Say</span>
+          <h2 data-i18n="rev_title">Guest Reviews</h2>
+        </div>
+        <div class="slider-wrap">
+          <div class="slider-track" id="slider-track"></div>
+          <div class="slider-controls">
+            <button class="sl-btn" id="sl-prev">←</button>
+            <div class="sl-dots" id="sl-dots"></div>
+            <button class="sl-btn" id="sl-next">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+       RESERVATION
+  ══════════════════════════════════ -->
+    <section id="reservation" class="section-padding reservation-section">
+      <div class="container">
+        <div class="res-grid">
+          <div class="res-info reveal-left">
+            <span class="section-tag" data-i18n="res_tag">Book a Table</span>
+            <h2 data-i18n="res_title">Reserve Your Experience</h2>
+            <p data-i18n="res_p">
+              Join us for an unforgettable Ethiopian dining experience. We
+              recommend reservations especially for weekends and Coffee Ceremony
+              events.
+            </p>
+            <div class="res-details">
+              <div class="rd-item">
+                <span>📍</span>
+                <div>
+                  <strong data-i18n="rd1">Address</strong>
+                  <p>Bole Road, Addis Ababa, Ethiopia</p>
+                </div>
+              </div>
+              <div class="rd-item">
+                <span>🕐</span>
+                <div>
+                  <strong data-i18n="rd2">Hours</strong>
+                  <p data-i18n="rd2v">Mon–Sun: 7:00 AM – 11:00 PM</p>
+                </div>
+              </div>
+              <div class="rd-item">
+                <span>📞</span>
+                <div>
+                  <strong data-i18n="rd3">Phone</strong>
+                  <p>+251 911 234 567</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="res-form-wrap reveal-right">
+            <form id="res-form" novalidate>
+              <div class="form-row">
+                <div class="fg">
+                  <label data-i18n="rf_name">Full Name</label
+                  ><input
+                    type="text"
+                    id="rf-name"
+                    placeholder="Abebe Girma"
+                    required
+                  /><span class="ferr" id="e-rf-name"></span>
+                </div>
+                <div class="fg">
+                  <label data-i18n="rf_email">Email</label
+                  ><input
+                    type="email"
+                    id="rf-email"
+                    placeholder="abebe@email.com"
+                    required
+                  /><span class="ferr" id="e-rf-email"></span>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="fg">
+                  <label data-i18n="rf_phone">Phone</label
+                  ><input
+                    type="tel"
+                    id="rf-phone"
+                    placeholder="+251 9XX XXX XXX"
+                    required
+                  /><span class="ferr" id="e-rf-phone"></span>
+                </div>
+                <div class="fg">
+                  <label data-i18n="rf_guests">Guests</label>
+                  <select id="rf-guests" required>
+                    <option value="">Select…</option>
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                    <option>5</option>
+                    <option>6+</option></select
+                  ><span class="ferr" id="e-rf-guests"></span>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="fg">
+                  <label data-i18n="rf_date">Date</label
+                  ><input type="date" id="rf-date" required /><span
+                    class="ferr"
+                    id="e-rf-date"
+                  ></span>
+                </div>
+                <div class="fg">
+                  <label data-i18n="rf_time">Time</label>
+                  <select id="rf-time" required>
+                    <option value="">Select…</option>
+                    <option>7:00 AM</option>
+                    <option>8:00 AM</option>
+                    <option>9:00 AM</option>
+                    <option>10:00 AM</option>
+                    <option>11:00 AM</option>
+                    <option>12:00 PM</option>
+                    <option>1:00 PM</option>
+                    <option>2:00 PM</option>
+                    <option>3:00 PM</option>
+                    <option>6:00 PM</option>
+                    <option>7:00 PM</option>
+                    <option>8:00 PM</option>
+                    <option>9:00 PM</option></select
+                  ><span class="ferr" id="e-rf-time"></span>
+                </div>
+              </div>
+              <div class="fg full">
+                <label data-i18n="rf_occasion">Special Occasion</label>
+                <select id="rf-occasion">
+                  <option value="">None</option>
+                  <option>Birthday</option>
+                  <option>Anniversary</option>
+                  <option>Coffee Ceremony</option>
+                  <option>Business Dinner</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="fg full">
+                <label data-i18n="rf_notes">Special Requests</label
+                ><textarea
+                  id="rf-notes"
+                  rows="3"
+                  placeholder="Dietary needs, seating preferences…"
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                class="btn btn-primary full-w"
+                data-i18n="rf_submit"
+              >
+                Confirm Reservation
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+       CONTACT
+  ══════════════════════════════════ -->
+    <section id="contact" class="section-padding contact-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="con_tag">Get In Touch</span>
+          <h2 data-i18n="con_title">Contact Us</h2>
+          <p data-i18n="con_desc">
+            Have a question or feedback? We'd love to hear from you.
+          </p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-cards reveal-left">
+            <div class="cc">
+              <span>📍</span>
+              <h4 data-i18n="cc1">Find Us</h4>
+              <p>Bole Road, Near Edna Mall<br />Addis Ababa, Ethiopia</p>
+            </div>
+            <div class="cc">
+              <span>📞</span>
+              <h4 data-i18n="cc2">Call Us</h4>
+              <p>+251 911 234 567<br />+251 922 345 678</p>
+            </div>
+            <div class="cc">
+              <span>✉️</span>
+              <h4 data-i18n="cc3">Email Us</h4>
+              <p>hello@enatkitchen.com</p>
+            </div>
+            <div class="cc">
+              <span>🕐</span>
+              <h4 data-i18n="cc4">Open Hours</h4>
+              <p data-i18n="cc4v">Mon–Sun, 7 AM – 11 PM</p>
+            </div>
+          </div>
+          <div class="contact-form-wrap reveal-right">
+            <form id="con-form" novalidate>
+              <div class="fg">
+                <label data-i18n="cf_name">Your Name</label
+                ><input
+                  type="text"
+                  id="cf-name"
+                  placeholder="Tirunesh Bekele"
+                  required
+                /><span class="ferr" id="e-cf-name"></span>
+              </div>
+              <div class="fg">
+                <label data-i18n="cf_email">Your Email</label
+                ><input
+                  type="email"
+                  id="cf-email"
+                  placeholder="tirunesh@email.com"
+                  required
+                /><span class="ferr" id="e-cf-email"></span>
+              </div>
+              <div class="fg">
+                <label data-i18n="cf_subject">Subject</label
+                ><input
+                  type="text"
+                  id="cf-subject"
+                  placeholder="General Inquiry"
+                  required
+                /><span class="ferr" id="e-cf-subject"></span>
+              </div>
+              <div class="fg">
+                <label data-i18n="cf_msg">Message</label
+                ><textarea
+                  id="cf-msg"
+                  rows="5"
+                  placeholder="Your message…"
+                  required
+                ></textarea
+                ><span class="ferr" id="e-cf-msg"></span>
+              </div>
+              <button
+                type="submit"
+                class="btn btn-primary full-w"
+                data-i18n="cf_submit"
+              >
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+       FOOTER
+  ══════════════════════════════════ -->
+    <footer id="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#home" class="nav-logo">
+              <span class="logo-icon">☕</span>
+              <span class="logo-text">Enat Kitchen</span>
+            </a>
+            <p data-i18n="foot_tag">The Taste of Home, Served with Love.</p>
+            <div class="socials">
+              <a href="#" aria-label="Facebook">f</a>
+              <a href="#" aria-label="Instagram">📷</a>
+              <a href="#" aria-label="Twitter">𝕏</a>
+              <a href="#" aria-label="YouTube">▶</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h5 data-i18n="foot_quick">Quick Links</h5>
+            <ul>
+              <li><a href="#home" data-i18n="nav_home">Home</a></li>
+              <li><a href="#menu" data-i18n="nav_menu">Menu</a></li>
+              <li><a href="#about" data-i18n="nav_about">About</a></li>
+              <li><a href="#gallery" data-i18n="nav_gallery">Gallery</a></li>
+              <li>
+                <a href="#reservation" data-i18n="nav_reservation"
+                  >Reservation</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5 data-i18n="foot_dishes">Signature Dishes</h5>
+            <ul>
+              <li><a href="#menu">Doro Wot</a></li>
+              <li><a href="#menu">Kitfo</a></li>
+              <li><a href="#menu">Beyaynetu</a></li>
+              <li><a href="#menu">Shiro Wot</a></li>
+              <li><a href="#menu">Ethiopian Coffee</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5 data-i18n="foot_news">Stay Connected</h5>
+            <p data-i18n="foot_news_d">
+              Get exclusive deals and event invites.
+            </p>
+            <form id="news-form" class="news-form">
+              <input type="email" placeholder="your@email.com" required />
+              <button type="submit" data-i18n="foot_sub">Subscribe</button>
+            </form>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            © 2025 Enat Kitchen. All rights reserved. Made with ❤️ in Addis
+            Ababa.
+          </p>
+          <p class="foot-am">ቤቷ ምግቦች · ፍቅር ያለው አቀባበል</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ══════════════════════════════════
+       CART SIDEBAR
+  ══════════════════════════════════ -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-sidebar" id="cart-sidebar">
+      <div class="cart-hd">
+        <h3>🛒 <span data-i18n="cart_title">Your Order</span></h3>
+        <button id="cart-close">✕</button>
+      </div>
+      <div class="cart-body" id="cart-body">
+        <div class="cart-empty-state" id="cart-empty-state">
+          <span>🍽️</span>
+          <p data-i18n="cart_empty">Your cart is empty</p>
+          <a
+            href="#menu"
+            class="btn btn-primary"
+            id="cart-browse-btn"
+            data-i18n="cart_browse"
+            >Browse Menu</a
+          >
+        </div>
+        <div id="cart-items-list"></div>
+      </div>
+      <div class="cart-ft" id="cart-ft" style="display: none">
+        <div class="cart-row">
+          <span data-i18n="cart_sub">Subtotal</span
+          ><strong id="cart-sub-val">0 ETB</strong>
+        </div>
+        <p class="cart-note" data-i18n="cart_note">
+          Taxes & delivery calculated at checkout.
+        </p>
+        <button
+          class="btn btn-primary full-w"
+          id="checkout-btn"
+          data-i18n="cart_checkout"
+        >
+          Place Order
+        </button>
+        <button
+          class="btn btn-ghost full-w"
+          id="clear-cart-btn"
+          data-i18n="cart_clear"
+        >
+          Clear Cart
+        </button>
+      </div>
+    </aside>
+
+    <!-- ══════════════════════════════════
+       FOOD DETAIL MODAL
+  ══════════════════════════════════ -->
+    <div class="modal-overlay" id="modal-overlay">
+      <div class="food-modal" id="food-modal">
+        <button class="modal-close" id="modal-close">✕</button>
+        <div class="modal-hero" id="modal-hero"></div>
+        <div class="modal-content">
+          <div class="modal-top">
+            <div>
+              <h3 id="m-name"></h3>
+              <div class="m-cats" id="m-cats"></div>
+            </div>
+            <span class="m-price" id="m-price"></span>
+          </div>
+          <p id="m-desc"></p>
+          <p class="m-ing">
+            <strong data-i18n="m_ing">Ingredients: </strong
+            ><span id="m-ing"></span>
+          </p>
+          <div class="modal-actions">
+            <div class="qty-ctrl">
+              <button class="qbtn" id="m-minus">−</button>
+              <span id="m-qty">1</span>
+              <button class="qbtn" id="m-plus">+</button>
+            </div>
+            <button class="btn btn-primary" id="m-add-cart" data-i18n="m_add">
+              Add to Cart
+            </button>
+            <button class="fav-btn" id="m-fav" title="Add to favourites">
+              ♡
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+       LIGHTBOX
+  ══════════════════════════════════ -->
+    <div class="lightbox" id="lightbox">
+      <button class="lb-close" id="lb-close">✕</button>
+      <button class="lb-nav lb-prev" id="lb-prev">←</button>
+      <div class="lb-stage">
+        <div class="lb-img" id="lb-img"></div>
+        <p class="lb-cap" id="lb-cap"></p>
+      </div>
+      <button class="lb-nav lb-next" id="lb-next">→</button>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
